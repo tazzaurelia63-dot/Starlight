@@ -1,0 +1,16 @@
+/* Keep site controls clear of the hosting provider's bottom corner, including the iOS home indicator. */
+:root{--bottom:max(58px,calc(4.25vh + var(--safe)))}
+@media(max-width:760px) and (orientation:portrait),(max-width:560px) and (min-height:501px){
+ :root{--bottom:max(58px,calc(48px + var(--safe)))}
+ #sheet,#sheet.large{padding-bottom:max(48px,calc(38px + var(--safe)))}
+}
+@media(max-height:550px) and (orientation:landscape),(max-width:760px) and (orientation:landscape){
+ :root{--bottom:max(56px,calc(47px + var(--safe)))}
+ #backdrop{padding-bottom:max(54px,calc(44px + var(--safe)))}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:902px),
+ (orientation:landscape) and (max-height:550px) and (min-width:556px) and (max-width:640px),
+ (orientation:landscape) and (max-height:550px) and (min-width:600px) and (hover:none) and (pointer:coarse){
+ :root{--bottom:calc(10px + var(--safe)*.55)}
+ #backdrop{padding-bottom:0}
+}

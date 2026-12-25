@@ -1,0 +1,14 @@
+HTTPS privatebin.cc POST 200 bytes 145 CORS OK
+HTTPS privatebin.cc GET 200 bytes 13068 CORS OK
+HTTPS privatebin.cc GET 200 bytes 13068 CORS OK
+Verified c photos 1 URL length 103 cipher request bytes 12780 days 30
+HTTPS privatebin.cc POST 200 bytes 64 CORS OK
+HTTPS privatebin.cc GET 200 bytes 82 CORS OK
+Revocation confirmed, new reader denied
+HTTPS paste.plus POST 200 bytes 145 CORS OK
+HTTPS paste.plus GET 200 bytes 36309 CORS OK
+HTTPS paste.plus GET 200 bytes 36309 CORS OK
+Verified p photos 3 URL length 103 cipher request bytes 35601 days 7
+HTTPS paste.plus POST 200 bytes 64 CORS OK
+HTTPS paste.plus GET 200 bytes 82 CORS OK
+Revocation confirmed, new reader denied

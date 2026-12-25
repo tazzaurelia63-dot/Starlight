@@ -1,0 +1,40 @@
+/* Accessible even if the host strips scripts and ignores noscript. */
+html:not([data-start=ready]) .chrome,html:not([data-start=ready]) #loading:not(.reading){visibility:hidden}
+#startup{position:fixed;inset:0;z-index:2000;overflow:auto;display:grid;justify-items:center;align-items:center;background:radial-gradient(ellipse at 52% 10%,#122c46,transparent 62%),#030918;color:#eaf5ff;text-align:center;font:16px/1.7 system-ui,sans-serif;user-select:text;-webkit-user-select:text;padding:24px max(22px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom))}
+#startup article{max-width:26rem;margin:auto}
+#startup .offlinePoster{margin:0 auto 16px;max-width:100%;width:min(100%,290px);display:block;border-radius:18px;box-shadow:0 8px 32px #0008}
+#startup .offlineWish{white-space:pre-wrap;overflow-wrap:anywhere;color:#eaf5ff}
+html[data-start=running] #startup .offlinePoster,html[data-start=running] #startup .offlineWish{display:none}
+
+#startup i{display:block;font:2rem Georgia,serif;color:#ffe6af;text-shadow:0 0 26px #94cbff}
+#startup h2{font-size:1.34rem;font-weight:500;letter-spacing:.06em;margin:12px 0}
+#startup p{font-size:.93rem;margin:12px 0;color:#bfd4e8}
+#startup .helpCopy{font-size:.9rem;overflow-wrap:anywhere}
+#startup button{border:1px solid #def4ff45;background:#e8f6ff14;border-radius:30px;min-height:44px;padding:8px 19px;margin:6px}
+#startup button:last-of-type{background:#d5eafa;color:#09182c}
+#startup #startStep{color:#ffdfb6}
+html[data-start=running] #startup h2,html[data-start=running] #startup .helpCopy{display:none}
+html[data-start=running] #startup{animation:born611 .42s ease-out both}
+@keyframes born611{0%,45%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-start=running] #startup{animation:none}}
+@media(max-height:420px){#startup i{display:none}#startup{padding:14px}}
+#world #loading.reading{background:#050e1edf;align-content:center;padding:0 24px;text-align:center;line-height:1.6}
+#loading button{color:#d3eaff;border:1px solid #eaf3ff4d;border-radius:28px;padding:12px 21px;min-height:44px}
+#network:not([hidden]){display:block;font-size:.91rem;color:#fbe3b5;line-height:1.6;margin:14px 0}
+#sendArea .cloudDetails[open]{margin-bottom:12px}
+#sendArea .cloudDetails summary{min-height:40px;line-height:2.5}
+#sendArea .privacy{font-size:.9rem;line-height:1.65}
+#sendArea .netFallback{border:1px solid #9ad5ec38;border-radius:20px;padding:15px;background:#79c9fa08}
+#sendArea .netFallback .option{width:100%}
+
+#sheet .publicRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+#sheet .publicRoutes button{font:inherit;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:10px 2px;min-width:0;min-height:54px;border-radius:14px;border:1px solid #badcff30;background:#c4dcff08;color:#c4d8ee;line-height:1.28}
+#sheet .publicRoutes b{font-size:14px;font-weight:500;letter-spacing:0}
+#sheet .publicRoutes span{font-size:13px;opacity:.84}
+#sheet .publicRoutes [aria-pressed=true]{background:linear-gradient(112deg,#e1f3ff,#95cdf7);color:#0e253c;border-color:#d8f2ffbd}
+#sheet .publicRoutes button:focus-visible{outline:2px solid #b4dcff;outline-offset:2px}
+#sheet #hostName{color:#e3f2ff;overflow-wrap:anywhere;font-weight:600}
+#sheet #scopeCloud{color:#d4e8ff}
+#sheet #withdraw{min-height:44px;white-space:normal}
+@media(max-width:352px){#sheet .publicRoutes{grid-template-columns:1fr}#sheet .publicRoutes button{flex-direction:row;gap:10px;min-height:44px}}
+

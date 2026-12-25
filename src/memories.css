@@ -1,0 +1,70 @@
+/* The photo studio lives inside the existing editor and shares its safe areas. */
+#sheet .memoTitle{margin:3px 0 12px;font-weight:500;letter-spacing:.08em}
+.memoTitle span,.memoActions>div,.memoButtons,.memoNav,.negatives{display:flex;align-items:center}
+.memoTitle svg{margin-right:8px;width:19px;color:#c4dfff}
+.memoTitle small{font-size:12px;font-variant-numeric:tabular-nums}
+.negatives{position:relative;gap:6px;padding:1px 0 5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-snap-type:x proximity}
+.negatives button{width:54px;height:54px;flex:none;position:relative;padding:3px;background:#ffffff10;border-radius:11px;scroll-snap-align:center;border:1px solid #d6e7ff1c}
+.negatives button[aria-pressed=true]{background:#bbdaff38;border-color:#d6eaff}
+.negatives button.dim canvas{opacity:.37}
+.negatives .dim:after{content:"";position:absolute;left:5px;right:5px;height:1px;top:50%;background:white;transform:rotate(-42deg)}
+.negatives canvas,#reframe{width:100%;aspect-ratio:1;display:block;border-radius:8px}
+#reframe{touch-action:none;cursor:move;box-shadow:0 0 0 1px #e3f0ff25}
+.memoFocus{display:grid;grid-template-columns:minmax(100px, .95fr) 1.05fr;align-items:center;gap:16px;margin:16px 0 7px}
+.memoActions{min-width:0}
+.memoActions>div,.memoButtons{gap:6px;justify-content:space-between}
+.memoActions>div+div{margin-top:5px}
+.memoActions b{font-size:11px;white-space:nowrap;font-weight:400;color:#c9ddf8}
+#sheet .memoActions button,#sheet .memoButtons button:not(.option){flex:1;min-height:42px;background:#adceff14;color:#ddeaff;border-radius:12px;font-size:13px}
+#sheet .memoActions button:disabled{opacity:.35}
+#sheet .memoActions #deleteOne,#sheet #confirmClear{color:#ffd4cb}
+#sheet .memoEdit .toggle{margin-block:2px;font-size:13px}
+#sheet .memoActions .toggle{margin-top:6px}
+#sheet .memoEdit #pickMore{min-height:44px;margin:5px 0 10px}
+#sheet .memoAdjust{border-bottom:1px solid #bad6ff29;padding-bottom:6px}
+#sheet .memoAdjust summary{font-size:13px;min-height:38px;line-height:38px;color:#c0d5f6;cursor:pointer}
+#sheet .memoAdjust [aria-pressed=true]{background:#97bfff38}
+#sheet .memoText{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#sheet .memoText label,#sheet .memoMessage{display:block;margin:0;min-width:0;font-size:13px;line-height:2;color:#c4dafa}
+#sheet .memoText input,#sheet #memoNote{width:100%;min-width:0;height:42px;padding:8px;font-size:16px;margin:0;background:#070f242e;border-radius:10px;border:1px solid #d1e5ff30;color:#f2f6ff;line-height:1.45}
+#sheet .memoMessage{margin-top:7px}#sheet #memoNote{height:72px;resize:vertical}
+#sheet .memoButtons .option{flex:1;font-size:14px;margin:12px 0 3px}
+.memoEmpty{padding:14px 18px 9px;text-align:center}
+.memoEmpty div{width:56px;height:66px;margin:7px auto 20px;display:grid;place-items:center;transform:rotate(-9deg);border-radius:3px;padding-bottom:7px;background:linear-gradient(145deg,#fffbe8,#d3d2ca);box-shadow:0 6px 20px #030f2338;color:#3a6080}
+.memoEmpty svg{height:28px;width:28px}
+.memoEmpty strong{font-size:17px;font-weight:500;font-family:var(--serif);letter-spacing:.07em}
+#sheet .memoEmpty p{font-size:13px;margin:9px 0}
+#sheet .memoCredit{display:block;margin:15px 0 8px;color:#aad0eead;text-align:center;letter-spacing:.16em;font:italic 13px Georgia,serif}
+#sheet .memoEdit[aria-busy=true]{opacity:.55}
+#sheet #landscapeOnly{font-size:12px;min-height:40px}
+
+/* Memory focus reuses the application's focus trap, hand and keyboard controls. */
+body[data-theme] #backdrop.albumView{background:#0108199e;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:0;animation:dimAlbum .53s both}
+body[data-theme] #backdrop.albumView #sheet{height:100%;width:100%;max-height:100%;background:transparent;box-shadow:none;border:none;animation:none;border-radius:0;padding:var(--top) max(12px,env(safe-area-inset-right)) max(10px,var(--safe)) max(12px,env(safe-area-inset-left))}
+#backdrop.albumView .bar{padding:12px 10px 4px;flex:none}
+#backdrop.albumView #headline{font-size:15px;font-weight:400;letter-spacing:.18em;color:#e3edff;margin:0}
+#backdrop.albumView .close,.memoNav button{width:44px;height:44px;border:1px solid #ecf5ff38;border-radius:50%;background:#bfddff12;color:#f0f6ff}
+#backdrop.albumView #contents{padding:0;overflow:visible;display:flex;flex-direction:column;flex:1;min-height:0}
+.focusStage{overflow:auto;touch-action:pan-y;overscroll-behavior:contain;display:flex;align-items:center;flex-direction:column;flex:1;scrollbar-width:none;padding:10px 0}
+#memoFigure{margin:auto 0 0;flex:none;width:min(81vw,54vh,600px);padding:min(3.8vw,2.54vh,28px);padding-bottom:0;background:linear-gradient(147deg,#fffffa,#efece2);border:1px solid #fffef9;border-radius:3px;color:#483e34;box-shadow:0 2px 0 #cfc7b9,0 19px 65px #02061366;transform-origin:50% 50%}
+#memoFigure.wordless{margin-bottom:auto}
+#memoFigure canvas{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #75674f29;touch-action:pan-y}
+#memoFigure figcaption{padding:4.2% 1% 5%;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;text-align:center}
+#focusName{font:500 clamp(16px,2.4vh,23px)/1.4 var(--serif);letter-spacing:.04em;overflow-wrap:anywhere}
+#focusDay{font:italic clamp(13px,1.78vh,17px) Georgia,serif;color:#826c53}
+#backdrop.albumView #focusNote{font:clamp(16px,2.22vh,21px)/1.85 var(--serif);color:#f2f6ff;text-align:center;letter-spacing:.055em;margin:clamp(15px,3.5vh,34px) auto auto;width:min(84vw,560px);overflow-wrap:anywhere;text-wrap:balance}
+.memoNav{justify-content:center;align-items:center;gap:22px;flex:none;padding:9px 0 max(10px,2vh)}
+.memoNav span{font-size:13px;letter-spacing:.16em;font-variant-numeric:tabular-nums;color:#e6f1ff;min-width:62px;text-align:center}
+#backdrop.albumView.recede{animation:leaveAlbum .42s both}
+@keyframes dimAlbum{from{opacity:0}to{opacity:1}}
+@keyframes leaveAlbum{from{opacity:1}to{opacity:0}}
+@media(orientation:landscape) and (max-height:550px){
+ #backdrop.albumView .bar{position:absolute;top:var(--top);left:max(13px,env(safe-area-inset-left));right:max(13px,env(safe-area-inset-right));z-index:1;padding-inline:0}
+ #backdrop.albumView #contents{padding-top:8px}
+ .focusStage{flex-direction:row;justify-content:center;gap:5vw;padding:0}
+ #memoFigure{width:min(53vh,42vw);flex-shrink:0}
+ #memoFigure,#memoFigure.wordless{margin:0}
+ #backdrop.albumView #focusNote{width:38vw;margin:0;max-height:53vh;overflow:auto;text-align:left;font-size:14px}
+ .memoNav{padding:3px 0}
+}
+@media(prefers-reduced-motion:reduce){body[data-theme] #backdrop.albumView{animation:none}}

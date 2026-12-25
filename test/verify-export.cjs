@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync(process.argv[2],'utf8'),template=fs.readFileSync('dist/offline-copy.txt','utf8');
+const v=src.match(/const fileGift='([^']+)'/)[1];
+assert.equal(src.replace(v,'BUNDLED_CARD_PAYLOAD')===template,true);
+assert(!/new Worker\(|fetch\(|chatgpt\.site/.test(src));
+for(const part of src.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(part[1]);
+const raw=fs.readFileSync('src/gift.js','utf8'),init=fs.readFileSync('src/store.js','utf8').split('function freshWork')[0];
+const ctx={min:Math.min,max:Math.max,TextEncoder,TextDecoder,btoa,atob,clamp:(x,l,u)=>Math.max(l,Math.min(x,u)),cleanText:(s,c)=>s.slice(0,c)};
+const api=vm.runInNewContext(init+raw+';({unpack,photoBounds})',ctx);
+const card=api.unpack(v);
+const dims=[card.a,card.b,...card.cards].filter(Boolean).map(s=>api.photoBounds(Buffer.from(s.slice(1),'base64url'),s[0]==='w'));
+assert(dims.every(([w,h])=>w>0&&h>0));
+console.log('Verified HTML, version',card.v.v,'image sizes',dims,'custom title',!!card.options.titleContent,'nickname',!!card.options.nick,'message',!!card.v.text,'density',card.options.density,'glow',card.options.shine,'volume',card.options.volume);

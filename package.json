@@ -1,0 +1,25 @@
+{
+  "name": "starlight-memories",
+  "version": "6.1.3",
+  "description": "星光无界 · Starlight Without Borders",
+  "author": "Carbon × Silicon",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:self": "STARLIGHT_MODE=same node build.mjs",
+    "release": "node release.mjs",
+    "test": "node test/regression.cjs && node test/interaction.mjs && node test/field.cjs && node test/context.cjs && node test/constellation.cjs && node test/smoke.cjs && node test/portable.cjs && node test/cards.cjs && node test/memories.cjs && node test/privacy.cjs && node vault/scripts/test.mjs && node test/network.mjs && node test/journey.cjs && node test/offline-boundary.cjs && node test/hotfix.cjs && node test/public-bin.mjs",
+    "qa": "node test/preview.mjs && node test/dusk.cjs && node test/portable.cjs dist/qa && node test/memories.cjs dist/qa && node test/browser-meter.mjs && node test/audio-lab.mjs",
+    "stress": "node --expose-gc test/photo-cost.cjs && node test/dense.cjs",
+    "serve": "node vault/local.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "esbuild": "0.25.12"
+  }
+}

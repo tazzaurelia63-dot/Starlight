@@ -1,0 +1,62 @@
+<!doctype html><meta charset=utf-8>
+<title>Starlight QA • isolation</title>
+<style>body{background:#0c1629;color:#def;font:15px system-ui}iframe{float:right;border:0;background:#000;transform-origin:100% 0;max-height:96vh}button{padding:9px;margin:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<iframe id=screen width=390 height=720></iframe>
+<div><button onclick="run()">启动测试</button><button onclick="view('album')">12 张</button><button onclick="view('web')">线上包</button><button onclick="view('empty')">单页</button><button onclick="view('none')">禁脚本</button><button onclick="view('csp')">CSP</button><button onclick="view('wide')">横屏</button><a style="color:white" href="meter.html">帧时间测试</a></div>
+<pre id=r></pre>
+<script>
+const F=document.getElementById('screen'),out=document.getElementById('r');
+const wait=n=>new Promise(r=>setTimeout(r,n));
+const inject=(s,prefix)=>s.replace('<script>',()=>'<script>'+prefix+'<\/script><script>');
+const cases={
+  normal:'',
+  font:'Object.defineProperty(document,"fonts",{value:{}});',
+  palettes:'Array.prototype.flatMap=undefined;',
+  syntax:'', noGL:'const raw=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.startsWith("webgl")?null:raw.call(this,type,...args)}',
+  image:'window.createImageBitmap=()=>new Promise(()=>{});',
+  noBlob:'delete window.createImageBitmap;URL.createObjectURL=()=>{throw Error("blob denied")};',
+  noRAF:'window.requestAnimationFrame=undefined;window.cancelAnimationFrame=undefined;',
+  stopped:'window.requestAnimationFrame=()=>1;',
+  blocked:'Object.defineProperty(window,"localStorage",{get(){throw Error("blocked")}});window.AudioContext=undefined;window.Worker=undefined;'
+};
+function post(){
+ let errors=[],net=0,policy=[];
+ function log(err){if(errors.length<2)errors.push(String(err).slice(0,95))}
+ addEventListener('error',e=>log(e.message));addEventListener('unhandledrejection',e=>log(e.reason));
+ addEventListener('securitypolicyviolation',e=>{if(policy.length<3)policy.push(e.effectiveDirective+' '+e.blockedURI.slice(0,24))});
+ window.fetch=()=>{net++;throw Error('Offline')};
+ const inspect=()=>{
+ const el=document.getElementById('loading'),world=document.getElementById('space');
+ const E=document.querySelector('#startup')||document.querySelector('#rescue');
+ const report={imgs:document.getElementById('readMail')?.hidden===false,ready:performance.getEntriesByName('starlight-ready').length,icons:document.querySelectorAll('[data-i] svg').length,wait:el&&!el.hidden?el.textContent.slice(0,22):'-',message:E&&!E.hidden?E.innerText.slice(0,62):'',dialog:document.querySelector('#backdrop:not([hidden]) h2')?.textContent,errors,net,policy,ext:performance.getEntriesByType('resource').filter(x=>/^https?:/.test(x.name)).length};
+ parent.postMessage(report,'*')
+ };setInterval(inspect,460)
+}
+let result;
+onmessage=e=>{if(e.source===F.contentWindow&&e.data?.errors)result=e.data};
+async function run(){
+ out.textContent='';const album=await(await fetch('album.html')).text(),blank=await(await fetch('standalone.html')).text();
+ for(const [name,fault] of Object.entries(cases)){
+ const msg=document.createTextNode(name+' ');out.appendChild(msg);
+ let s=['image','noBlob','normal'].includes(name)?album:blank;
+ if(name==='syntax')s=s.replace("const icons={","const x=;const icons={");
+ F.setAttribute('sandbox','allow-scripts');
+ result=null;s=s.replace(/script-src 'sha256-[^"]+/, "script-src 'unsafe-inline'");F.srcdoc=inject(s,'('+post.toString()+')();'+fault);
+ await wait(name==='stopped'?7900:name==='image'?4400:2090);
+ out.appendChild(document.createTextNode(JSON.stringify(result)+'\n'));
+ F.srcdoc=' ';await wait(120)
+ }
+ out.append('完成')
+}
+async function view(name){
+ F.removeAttribute('sandbox');F.removeAttribute('srcdoc');F.width=name==='wide'?844:390;F.height=name==='wide'?390:800;
+ if(name==='none'||name==='csp'){
+ if(name==='none')F.setAttribute('sandbox','');
+ let src=await(await fetch('album.html')).text();
+ if(name==='csp')src=src.replace('<head>',`<head><meta http-equiv="Content-Security-Policy" content="script-src 'none'">`);
+ F.srcdoc=src;return
+ }
+ F.src=name==='web'?'../index.html':(name==='wide'?'album':name==='empty'?'standalone':name)+'.html'
+}
+if(location.search==='?run')run()
+</script>

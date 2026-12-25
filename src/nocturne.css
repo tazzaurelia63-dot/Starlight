@@ -1,0 +1,132 @@
+/* Polar night. Reuse the original dock and sheet across every scene. */
+body{--blue:#dcecff;--ice:#b9d9fa}
+#status{white-space:normal;overflow-wrap:anywhere;line-height:1.6;text-align:center;pointer-events:none}
+#sheet .edtabs button{font-size:13px;letter-spacing:.01em;padding-inline:0}
+#sheet .edtabs button:last-child{flex:1.32}
+#sheet #editFields{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8fbeda40 transparent}
+#sheet #editFields>*,#contents .toggle,#contents .label{min-width:0}
+#contents .slider{align-items:center}
+#sheet .starSettings .slider input{height:36px;accent-color:#c2e2ff}
+#sheet .tiles:has([data-q]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#sheet .tiles:has([data-q]) button{padding:10px 0;font-size:14px}
+#sheet .tiles.shapes,#sheet .tiles.choose6{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:3px}
+#sheet .tiles.choose6 button,#sheet .tiles.shapes button{padding:0 2px;min-height:40px;font-size:13px}
+#sheet .tiles.shapes button:first-child,#sheet .creator6 [data-choose=figure] button:first-child{grid-column:span 2}
+#sheet #backType,.v6Title button,.fxRow button{font-size:13px;color:#c1e0ff;padding:4px 10px;min-height:40px}
+.v6Title{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px}
+.v6Title h3{font-size:16px;letter-spacing:.08em;font-weight:560;margin:0}
+.styles6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 15px}
+.styles6 button{padding:8px 4px;min-height:48px;background:linear-gradient(112deg,var(--b),#ffffff09 119%);border:1px solid #ffffff23;box-shadow:inset 0 1px 1px #ffffff0e;border-radius:15px;gap:6px;font-size:13px;color:#fff;overflow:hidden;text-shadow:0 1px 3px #0009}
+.styles6 i{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+#sheet .enterLetter{display:flex;width:100%;justify-content:flex-start;gap:11px;min-height:45px;margin:7px 0 14px;padding:10px 15px;font-size:14px;border:1px solid #cce2ff26;border-radius:15px;color:#ddebfc;background:linear-gradient(106deg,#9ac5ff1e,#99bcff06)}
+.enterLetter span{margin-left:auto;font-size:22px;line-height:.8;color:#bcdfff}
+.enterLetter svg{width:19px}
+#sheet .mailFields label,#secretLabel{display:flex;align-items:stretch;gap:8px;flex-direction:column;font-size:14px;color:#d4e3fa;margin:15px 0}
+#sheet .mailFields input[type=date]{background:#03091a69;color:inherit;border:1px solid #e8f2ff25;padding:12px;border-radius:14px;max-width:100%;width:100%;font-size:16px;min-height:44px}
+#sheet #letterText{height:152px;resize:vertical}
+#sheet .mailFields .toggle,#sheet .mailFields .inkwell,#sheet .inkwell,.fxRow{display:flex;align-items:center;gap:8px;flex-direction:row;justify-content:space-between}
+.inkwell{min-height:43px;font-size:14px}
+.inkwell input{width:34px;height:34px;border:none;background:transparent;padding:0}
+.mailPics{display:flex;flex-wrap:wrap;gap:6px}
+.mailPics button{height:45px;width:45px;border:1px solid #ceddff33;border-radius:12px;overflow:hidden}
+.mailPics img{width:100%;height:100%;object-fit:cover}
+.mailPics [aria-pressed=true]{border-color:#bfe3ff;background:#a8ceff22}
+#sheet #reel{width:100%;height:min(48vh,420px);object-fit:contain;border-radius:18px;background:#040a14}
+#sheet .trackBox{background:#acc5ff09;border-radius:16px;padding:10px 13px;border:1px solid #ffffff17;margin:13px 0}
+#sheet #localFileName{overflow:hidden;min-width:0;text-overflow:ellipsis;font-size:13px;white-space:nowrap}
+#sheet .checkLine{display:flex;align-items:center;gap:8px;line-height:1.6;font-size:12px;min-height:39px;margin:6px 0;color:#d6e4f5}
+#sheet .checkLine input{width:20px;height:20px;accent-color:#b7d9ff;flex-shrink:0}
+#sheet #seekTrack{width:100%;height:40px}
+#localPanel{font-size:13px}
+#recording{position:fixed;z-index:8;inset:0;background:#02091914;display:flex;align-items:flex-start;justify-content:center;padding-top:calc(var(--top) + 17px)}
+#finishFilm,#skipWrap{padding:9px 19px;min-height:42px;font-size:14px;background:#08162dcd;border:1px solid #d4e8ff4d;border-radius:30px;backdrop-filter:blur(20px)}
+#finishFilm i{width:9px;height:9px;background:#ffaca8;border-radius:50%}
+#keptPhoto{position:absolute;z-index:2;width:clamp(92px,11vw,164px);height:clamp(92px,11vw,164px);object-fit:cover;border:4px solid #f2f6fe;border-radius:7px;top:18%;right:7%;box-shadow:0 10px 34px #02081980;animation:giftPhoto 3.6s ease both;cursor:pointer}
+@keyframes giftPhoto{0%,100%{opacity:0;transform:translateY(14px) rotate(8deg)}20%,75%{opacity:1;transform:rotate(4deg)}}
+.wrapped .chrome,.wrapped #meter,.wrapped #tracking,.wrapped #status{visibility:hidden;opacity:0;pointer-events:none}
+#envelope{position:fixed;inset:0;z-index:7;display:grid;place-items:center;overflow:auto;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#5185a522,transparent 52%),linear-gradient(#02091924,#07153355);text-align:center;color:#eef6ff}
+.mailStage{position:relative;display:grid;justify-items:center;align-content:center;gap:10px;animation:arise6 1.3s cubic-bezier(.18,.77,.19,1) both}
+.mailScript{font:clamp(48px,min(8.7vw,11vh),110px)/1.1 Vibes,serif;letter-spacing:-.025em;color:#f1f8ff;text-shadow:0 0 34px #92cdff66;padding-inline:14px}
+#mailTo{font:400 clamp(14px,2.1vh,18px)/1.6 var(--serif);letter-spacing:.18em;overflow-wrap:anywhere;max-width:82vw;text-align:center}
+#openWrap{display:grid;justify-items:center;gap:clamp(10px,4vh,42px);margin-top:clamp(8px,2.45vh,24px);perspective:940px}
+#openWrap svg{width:min(69vw,45vh,405px);height:auto;stroke-width:1;overflow:visible;filter:drop-shadow(0 22px 39px #001236aa);animation:breatheSeal 6.6s ease-in-out infinite alternate}
+#openWrap span{font-size:14px;letter-spacing:.23em;padding-left:.23em;color:#e5f6ff}
+#skipWrap{position:absolute;right:max(18px,var(--side));top:calc(18px + var(--top));background:#18335142;font-size:13px}
+.unfold #envelope{opacity:0;transition:opacity .57s ease .08s;pointer-events:none}
+.unfold .foldFlap{transform-origin:center top;transform:rotateX(-164deg);transition:transform .61s ease}
+.unfold .seal{opacity:0;transition:opacity .26s ease}
+@keyframes arise6{0%{opacity:0;transform:translateY(15px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes breatheSeal{0%{transform:translateY(-2px)}100%{transform:translateY(5px)}}
+.paper6{border-radius:19px;border:1px solid #cfe9ff36;padding:clamp(20px,3vw,38px);font-family:var(--serif);background:linear-gradient(153deg,#112a4af7,#060f25);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.paper6.lightPaper{background:linear-gradient(138deg,#f6f7ff,#e7f1ff)}
+.paper6.floatLetter{animation:arise6 .65s both}
+.paper6 h2{font-size:clamp(20px,2.1vw,27px);line-height:1.5;margin:9px 0 22px;color:inherit;font-weight:550}
+.paper6 .salute{letter-spacing:.12em;font-size:15px}
+#sheet .paper6 .letterText{white-space:pre-wrap;line-height:2;font-size:16px;letter-spacing:.036em;word-break:break-word}
+.paper6 img{width:100%;display:block;border-radius:12px;max-height:34vh;object-fit:contain;margin-bottom:18px}
+.paper6 footer{display:grid;text-align:end;gap:7px;line-height:1.5;margin-top:30px}
+.paper6 time{font:13px system-ui;opacity:.84}
+#sheet:has(.paper6){width:min(560px,96vw)}
+body.reduced6 *{animation:none!important;transition:none!important}
+@media(max-width:520px){
+ .hasLetter #brand div{display:none}
+ .hasLetter header .tools{gap:6px}
+ #sheet .edtabs{margin-inline:12px}
+ #sheet .edtabs button{font-size:13px}
+ #keptPhoto{top:38%;right:4%;width:74px;height:84px}
+ #sheet .edfoot{padding-bottom:max(13px,var(--safe))}
+ #sheet .starSettings summary{min-height:46px}
+ #sheet #editFields .slider input{height:38px}
+ .tools .orb{position:relative}
+ .tools .orb::before{content:'';position:absolute;inset:-2px}
+ #sheet .close{min-height:38px;min-width:38px}
+}
+@media(max-width:375px){
+ .styles6 button{font-size:12px;gap:3px}
+ .styles6 i{width:5px;height:5px}
+ #sheet .edtabs button{font-size:12px}
+ #sheet .tiles.choose6 button{font-size:12px;min-height:40px}
+ .hasLetter #skipArrival{padding:0 8px;font-size:12px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #openWrap svg{width:min(48vh,240px)}
+ #skipWrap{right:var(--side);top:calc(10px + var(--top))}
+ .mailScript{font-size:clamp(26px,9.7vh,44px)}
+ #openWrap{margin-top:0;gap:10px}
+ .mailStage{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){#openWrap svg,.mailStage,.paper6,#keptPhoto,.unfold .seal,.unfold .foldFlap{animation:none!important;transition:none!important}}
+
+#sheet .deliveryBox,#sheet .cloudDetails,#sheet .linkRestore{
+ margin:10px 0 0;border:1px solid #d7ecff1e;background:#acddff08;
+ border-radius:18px;padding:0 15px
+}
+#sheet :is(.deliveryBox,.cloudDetails,.linkRestore)>summary{
+ list-style:none;font-size:15px;line-height:22px;min-height:46px;cursor:pointer;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;color:#edf6ff
+}
+#sheet summary::-webkit-details-marker{display:none}
+#sheet :is(.deliveryBox,.cloudDetails,.linkRestore)>summary:after{
+ content:'';border-bottom:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);width:7px;height:7px;
+ margin-inline-end:6px;opacity:.75;transition:transform .26s
+}
+#sheet :is(.deliveryBox,.cloudDetails,.linkRestore)[open]>summary:after{transform:rotate(225deg)}
+#sheet :is(.deliveryBox,.cloudDetails,.linkRestore)[open]{padding-bottom:12px}
+#sheet :is(.deliveryBox,.cloudDetails,.linkRestore) p{margin:4px 0 7px;line-height:1.65}
+#sheet #readerAddress,#sheet #recover{font:14px/1.4 ui-monospace,monospace;width:100%;height:66px;overflow-wrap:anywhere;word-break:break-all}
+#sheet .receiveText{color:#e7f2ff;font-size:15px;line-height:1.7}
+#sheet #readDelivery .fine{display:none}
+#sheet #readDelivery button{margin:6px 0 10px}
+#sheet #cloud,#sheet #localCopy{font-size:14px;white-space:normal}
+#sheet #localCopy{margin-top:4px}
+#sheet #txtFiles a{font-size:14px}
+#sheet #receiveURL{margin:4px auto;min-height:40px}
+#sheet .tip61{margin-block:8px}
+#sheet #sendArea .privacy{font-size:14px}
+#sheet .linkRestore .fine{margin-top:8px}
+@media(max-height:535px){#sheet #cardSample{display:none}}
+@media(prefers-reduced-motion:reduce){#sheet summary:after{transition:none!important}}
+
+
+#world #loading.reading{align-content:center;gap:20px}
+#world #skipNetwork{border:1px solid #e6f5ff44;background:#213650dd;border-radius:25px;padding:0 22px;min-height:46px;color:#effbff;line-height:1.5;font-size:15px}

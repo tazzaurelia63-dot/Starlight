@@ -1,0 +1,152 @@
+/* Keep both primary operations in the existing dock. */
+body[data-theme] .actions .share{
+ gap:8px;width:auto;padding:0 21px;border-radius:36px;font-size:15px;
+ color:#f2f9ff;background:linear-gradient(140deg,#bfdfff22,#659aff0d),#14294573
+}
+body[data-theme] .actions .share svg{width:21px;height:21px}
+#sound.ready svg{filter:drop-shadow(0 0 4px #91dffa);color:#a8e2ff}
+body[data-theme] .editing #sheet{color:#f5faff}
+#sheet .edtabs{padding:3px;gap:0;margin:0 17px 10px}
+#sheet .edtabs button{font-size:14px;min-width:0;flex:1;height:35px}
+#sheet .edfoot{display:grid;grid-template-columns:auto .73fr 1.18fr;align-items:center;gap:10px;padding:12px 17px 16px}
+#sheet .edfoot button{margin:0;width:100%;min-height:42px;font-size:14px;gap:6px}
+#sheet .edfoot button svg{width:18px;height:18px}
+#sheet #defaults{font-size:13px;padding:0;color:#b6c9df}
+#sheet #finish{background:#a1caff0c}
+#sheet #editFields{scroll-padding-block:9px;overflow-x:hidden}
+#sheet .titleRow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 6px}
+#sheet .titleRow label{margin:0;min-height:28px;gap:8px}
+#sheet .titleRow .mini{color:#b8cce0;font-size:13px}
+#sheet .titleRow input{transform:scale(.88);transform-origin:right}
+#sheet .titleRow+.nameFields{margin-top:11px}
+#sheet .nameFields{margin-top:12px}
+#sheet .slider{grid-template-columns:65px minmax(24px,1fr) 40px}
+#sheet .slider input{height:31px;touch-action:pan-y}
+#sheet .pair{flex-wrap:wrap;row-gap:9px}
+#sheet .pair>.pair{flex-wrap:nowrap;gap:7px}
+#sheet .profileRow .toggle{gap:4px}
+#sheet .exports{margin:14px 0 6px}
+#sheet .exports .option{gap:6px;font-size:14px}
+#sheet .exports svg{width:18px}
+#cardSample{width:100%;height:min(22vh,188px);max-height:min(22vh,188px);object-fit:contain;border-radius:14px;display:block;background:#051023}
+#sheet #modify.textBtn{margin:5px 0 6px;min-height:34px;gap:6px}
+#sheet #modify svg{width:16px;height:16px}
+#sheet #linkBox{font:13px/1.4 ui-monospace,monospace;border:1px solid #c0dfff40;height:64px;overflow-wrap:anywhere;word-break:break-all;margin-top:10px}
+#sheet #retract button{font-size:12px;line-height:1.5;white-space:normal;margin:8px 0 0}
+#sheet .inlineLink{display:flex;justify-content:center;width:100%;font-size:13px;margin:8px auto 0}
+#sheet #sendArea .privacy{font-size:13px;line-height:1.65;color:#c7d9ef}
+#sheet #sendArea button.primary{font-size:15px}
+#sheet .faint{opacity:.55}
+#sheet .fine{line-height:1.62}
+#sheet #recover{margin-top:14px}
+#sheet #include{flex-shrink:0}
+body.opening-card .chrome{opacity:0;pointer-events:none;visibility:hidden}
+#world #loading.reading{z-index:4;color:#e3f0ff;font:15px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;background:#071022b8;animation:none;pointer-events:auto}
+#sheet #network{font-size:13px}
+#backdrop.editor #sheet{max-height:100%}
+body.editing #status{bottom:max(56px,calc(20px + var(--safe)))}
+@media(min-width:761px) and (max-width:1060px){
+ .dock{gap:11px}
+ #modes button,#modes button:first-child{min-width:0;padding:0 12px}
+ #guide,#capture{width:38px;font-size:0;gap:0}
+ body[data-theme] .actions .share{padding:0 16px}
+}
+@media(max-width:760px) and (orientation:portrait),(max-width:560px) and (min-height:501px){
+ body[data-theme] .actions .share,.gift{padding:0 clamp(11px,3.7vw,19px);font-size:14px;gap:6px}
+ .actions{gap:8px}
+ body[data-theme] .actions .share svg,.gift svg{width:18px;height:18px}
+ #sheet .edfoot{padding:8px 18px}
+ #sheet .edtabs{margin-bottom:5px}
+ #sheet .edtabs button{height:32px}
+ #sheet .titleRow{margin-top:5px}
+ #sheet #editFields{padding-top:5px}
+ body.editing #status{bottom:max(95px,calc(85px + var(--safe)))}
+}
+@media(max-width:372px) and (orientation:portrait){
+ body[data-theme] .actions .share,.gift{padding:0 11px;font-size:13px;gap:5px}
+ .actions{gap:6px}
+ #sheet .edfoot{padding-inline:12px;gap:7px}
+ #sheet .edtabs{margin-inline:12px}
+ #sheet #editFields{padding-inline:14px}
+ #sheet .edtabs button{font-size:13px}
+ #sheet .profileRow{gap:13px}
+}
+@media(max-width:335px){
+ body[data-theme] .actions .share svg{display:none}
+ body[data-theme] .actions .share,.gift{padding:0 10px}
+ #guide,#capture{width:38px}
+ #sheet .edfoot svg{display:none}
+ #sheet .edfoot{grid-template-columns:auto .7fr 1fr}
+ #sheet .profileRow .toggle{font-size:13px}
+ #sheet .exports svg{display:none}
+}
+@media(max-height:550px) and (orientation:landscape){
+ body[data-theme] .actions .share{padding:0 13px;font-size:14px;height:42px}
+ #sheet .edtabs{margin:0 12px 3px}
+ #sheet .edtabs button{height:29px;font-size:13px}
+ #sheet .edfoot{gap:6px;padding:5px 12px}
+ #sheet .edfoot button{min-height:33px;font-size:13px}
+ body[data-theme] #backdrop.editor{padding-right:max(8px,env(safe-area-inset-right))}
+ #cardSample{display:none}
+}
+@media(max-width:710px) and (orientation:landscape){
+ #modes button,#modes button:first-child{font-size:13px;padding:0 9px}
+ .gift,body[data-theme] .actions .share{font-size:13px;padding:0 10px;gap:5px}
+ #modes svg,body[data-theme] .actions .share svg,.edfoot svg{display:none}
+ #sheet .edfoot{grid-template-columns:auto .68fr 1fr}
+ #sheet .edtabs{margin-inline:7px}
+ #sheet .edtabs button{font-size:12px}
+ #sheet #editFields{padding-inline:11px}
+ #sheet .profileRow{gap:9px}#avatarCrop{width:53px;height:53px}
+ #sheet .profileRow .toggle{flex-wrap:wrap}
+ #guide,#capture{display:none}
+}
+@media(max-width:490px) and (orientation:landscape){
+ #modes button,#modes button:first-child{padding:0 5px}
+ .gift,body[data-theme] .actions .share{padding:0 8px}.gift svg{display:none}
+}
+@media(max-height:480px) and (orientation:portrait){
+ body.editing #world{height:28%}body[data-theme] #backdrop.editor{top:28%}
+}
+@media(max-height:380px) and (orientation:landscape){
+ #sheet .edtabs button{height:26px}
+ #sheet .edfoot button{min-height:32px}
+ .editor #sheet .bar{padding-block:5px}
+}
+@supports(height:100dvh){
+ body.editing:has(input:focus,textarea:focus){max-height:100dvh}
+}
+
+#sheet #leaveDraft{display:block;margin:10px auto 0;color:#bed8ee;height:36px}
+#sheet #importSummary{font-size:16px;font-weight:500;color:#e9f2ff;overflow-wrap:anywhere}
+#sheet #importNote{color:#ffdda3}
+/* Starlight V */
+#skipArrival{position:absolute;top:calc(var(--top) + 3.95vh);left:50%;transform:translateX(-50%);pointer-events:auto;min-height:41px;padding:0 16px;color:#d8e6fa;font-size:13px;letter-spacing:.05em;border-radius:24px;border:1px solid #deedff33;background:#1527404d;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media(max-width:845px),(max-height:540px){
+ header:has(#skipArrival:not([hidden])) #brand{visibility:hidden}
+ #skipArrival{position:static;order:-1;left:auto;transform:none;min-height:36px;padding:0 12px;font-size:12px}
+ #skipArrival:not([hidden])~nav{margin-left:auto}
+ header.introActive #brand{display:none}
+}
+#sheet .starSettings details{border-top:1px solid #deedff24;margin:8px 0;padding:0 2px}
+#sheet .starSettings summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:15px;line-height:1.5;font-weight:500;min-height:46px;color:#e7f3ff;letter-spacing:.04em;list-style:none;outline-offset:-2px}
+#sheet .starSettings summary::-webkit-details-marker{display:none}
+#sheet .starSettings summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 9px 2px 0;opacity:.76}
+#sheet .starSettings details[open] summary:after{transform:rotate(-135deg)}
+#sheet .starSettings .toggle{min-height:42px;font-size:14px;gap:10px}
+#sheet .starSettings .fxRow{display:flex;gap:9px;align-items:center;justify-content:space-between}
+#sheet .starSettings .fxRow button{font-size:13px;min-height:36px;background:#98c6ff12;color:#c2dcff;border-radius:22px;padding:0 13px}
+#sheet .starSettings .fxRow .toggle{flex-direction:row-reverse;padding:0;margin:0;gap:10px}
+#sheet .starSettings .tiles{margin:10px 0;display:grid;gap:3px}
+#sheet .starSettings .shapes{grid-template-columns:repeat(5,minmax(0,1fr))}
+#sheet .starSettings .tracks{grid-template-columns:1fr 1fr}
+#sheet .starSettings .tiles button{min-width:0;font-size:13px;padding:0 3px;height:39px}
+#sheet .starSettings .fine{margin:5px 0 12px;font-size:12px}
+#sheet .starSettings .slider{font-size:13px}
+body[data-theme] #sheet .starSettings .tiles button[aria-pressed=true]{background:#a9ccff27;border-color:#acdaff77;color:white}
+@media(max-width:360px){
+ #sheet .starSettings .fxRow button{font-size:12px;padding:0 8px}
+ #sheet .starSettings .fxRow .toggle{font-size:13px;gap:5px}
+ #sheet .starSettings .shapes button{font-size:12px}
+}
+

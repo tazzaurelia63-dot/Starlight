@@ -1,0 +1,71 @@
+
+> starlight-memories@6.1.3 test
+> node test/regression.cjs && node test/interaction.mjs && node test/field.cjs && node test/context.cjs && node test/constellation.cjs && node test/smoke.cjs && node test/portable.cjs && node test/cards.cjs && node test/memories.cjs && node test/privacy.cjs && node vault/scripts/test.mjs && node test/network.mjs && node test/journey.cjs && node test/offline-boundary.cjs && node test/hotfix.cjs && node test/public-bin.mjs
+
+2097 line layouts passed. Message wrapping, truncation, file handling and standalone source verified.
+Primary sprays 76 upswept tips 76
+Trunk in low LOD 18 curves and 448 points
+Assets verified. Particles 91959 streaks 881 vertices per LOD [ 22642, 36658, 50356 ]
+30 Hz simulated timestamp input. 2 s yaw target 0.210 rad, 1 s morph 0.95217 hidden clock paused
+60 Hz simulated timestamp input. 2 s yaw target 0.210 rad, 1 s morph 0.95217 hidden clock paused
+90 Hz simulated timestamp input. 2 s yaw target 0.210 rad, 1 s morph 0.95217 hidden clock paused
+120 Hz simulated timestamp input. 2 s yaw target 0.210 rad, 1 s morph 0.95217 hidden clock paused
+144 Hz simulated timestamp input. 2 s yaw target 0.210 rad, 1 s morph 0.95217 hidden clock paused
+240 Hz simulated timestamp input. 2 s yaw target 0.210 rad, 1 s morph 0.95217 hidden clock paused
+8s entry event order passed at all 6 simulated cadences
+Synthetic landmarks passed dwell, open, fist, pinch, horizontal, dual-hand zoom
+Simulated sky and tree hit test, single pointer drag and two-pointer pinch passed
+Gesture model and WebAssembly integrity passed
+3D projection, damped impulse, attraction, release, multi-contact bound. Peak displacement [ '0.0827', '0.0827', '0.0839', '0.0827', '0.0839' ]
+Bounded option schema, preset privacy and length checks passed.
+Simulated loss and recovery passed 3 times. Software frames drawn between stub WebGL calls.
+6 unique shapes, cooldown, meteor, dispersal, ambient silence and ring opt-out passed
+Journey preview, photo / modal / letter / visibility / toggle / pause / reduced motion / memories exclusions passed
+Canvas fallback 8 samples. Same stationary particle field at 6s and 8s (fixed camera and time)
+No WebGL 390 844 0 0 10909 drawn particles, 32536 lit pixels
+No WebGL 390 844 1 0 10909 drawn particles, 15256 lit pixels
+No WebGL 390 844 0 1 10909 drawn particles, 21053 lit pixels
+No WebGL 844 390 0 0 10909 drawn particles, 10878 lit pixels
+No WebGL 844 390 1 0 10909 drawn particles, 21054 lit pixels
+No WebGL 844 390 0 1 10909 drawn particles, 15846 lit pixels
+No WebGL 1280 720 0 0 10909 drawn particles, 31616 lit pixels
+No WebGL 1280 720 1 0 10909 drawn particles, 30652 lit pixels
+No WebGL 1280 720 0 1 10909 drawn particles, 32713 lit pixels
+GPU simulated [tier, density, DPR, detected Hz] [ 2, 0.56, 1.32, 120 ] [ 0, 0.225, 0.84, 30 ] [ 2, 0.56, 1.32, 120 ]
+Canvas simulated [tier, density, DPR, detected Hz] [ 1, 0.146, 1.04, 120 ] [ 0, 0.083, 0.84, 30 ] [ 2, 0.204, 1.32, 120 ]
+400 UTF8 roundtrips, invalid references and damaged links passed. Short letter URL 912
+No network. HTML 547831 TXT 82214 8 decoded images + 1500 characters. Exclusion verified.
+{
+  compact: 0,
+  cipherChars: 781127,
+  localChars: 1810181,
+  fileChars: 1789520,
+  cloudImages: 8,
+  fragmentChars: 73
+}
+Roundtrip, v3, v4, fx5/6 migration, private omissions, link truncation, six photos, AES-GCM, integrity, offline assembly passed
+12 images, local / HTML / TXT / cloud / ciphertext / fragment chars 208685 571274 115368 86948 115971 73
+Hidden items, exclusion, letter remapping, old drafts, malformed cards and crop limits passed.
+{ frames: 14400, visible: 87920, back: 17635, clash: 0 }
+Angle sweep, projections, hand-state interpolation, hit tests and canvas release passed.
+Raster round trip dropped synthetic EXIF and sentinel. Oversized and SVG inputs rejected. No embedded gift detected.
+Storage mock: origin, size, create, read, deletion and expiry passed
+All five previous exact release origins accepted, unrelated and suffix origins rejected.
+6.1 exact origin accepted, HTTP, suffix and other subdomains rejected.
+Same origin, encrypted write, reopen persistent DB, fresh receiver, revocation, ACL, file allowlist passed.
+Failover passed: offline, hung fetch, 403/404/429/503, malformed status, cancel, one retry, one POST, failed verification cleanup.
+Journey, tier 0 median / p95 ms 0.324 0.556
+Journey, tier 3 median / p95 ms 0.655 1.023
+Standalone resources, CSP hashes, simulated file URL / blocked history, startup watchdog, hidden suspend, restore and retry passed.
+Five zoom steps and mode blending keep tree foot on the fixed lake; four raster reflection cases have zero non-water pixels.
+Compressed avatar + letter no-storage link roundtrip: 1729 chars. Tampering rejected, custom background is not silently omitted.
+Static preview + escaped greeting, updated receiver address, embedded interactive token, identical CSP scripts verified.
+Verified c photos 1 URL length 88 cipher request bytes 12780 days 30
+Revocation confirmed, new reader denied
+Verified c photos 12 URL length 88 cipher request bytes 137608 days 30
+Revocation confirmed, new reader denied
+Verified p photos 1 URL length 88 cipher request bytes 12777 days 7
+Revocation confirmed, new reader denied
+Verified p photos 12 URL length 88 cipher request bytes 137605 days 7
+Revocation confirmed, new reader denied
+Invalid host, legacy isolation, expiry, malformed receipts, limited retry, cleanup and corruption checks passed.
